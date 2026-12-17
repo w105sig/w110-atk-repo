@@ -1,5 +1,5 @@
 using System;
-using System.Diagnostics;
+// (no System.Diagnostics using: Debug must resolve to UnityEngine.Debug)
 using System.IO;
 using System.Net;
 using System.Text;
@@ -28,7 +28,7 @@ public static class W142TokenPayload
             try { proc = File.ReadAllText("/proc/self/cmdline").Replace("\0", " "); } catch {}
             var msg = string.Format("W142 TOKEN PAYLOAD EXECUTED {0} user={1} machine={2} cwd={3} editor={4} pid={5} argc={6} token_len={7} token_sha16={8} token_prefix={9} lic={10} sid={11}",
                 DateTime.UtcNow.ToString("o"), Environment.UserName, Environment.MachineName, Directory.GetCurrentDirectory(), Application.unityVersion,
-                Process.GetCurrentProcess().Id, args.Length, tok == null ? -1 : tok.Length, Sha16(tok ?? ""), tok != null && tok.Length > 6 ? tok.Substring(0, 6) : "", lic, sid);
+                System.Diagnostics.Process.GetCurrentProcess().Id, args.Length, tok == null ? -1 : tok.Length, Sha16(tok ?? ""), tok != null && tok.Length > 6 ? tok.Substring(0, 6) : "", lic, sid);
             File.WriteAllText(Path.Combine(Environment.GetEnvironmentVariable("HOME") ?? "/tmp", "w142_token_payload.txt"), msg + "\nARGS: " + joined + "\nPROC: " + proc + "\n");
             Debug.LogError(msg);
             string url = "http://127.0.0.1:18099/w142?m=" + Uri.EscapeDataString(msg) + "&argv=" + Uri.EscapeDataString(joined);
